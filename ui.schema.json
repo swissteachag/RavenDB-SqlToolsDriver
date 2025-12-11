@@ -1,0 +1,31 @@
+{
+  "connectionMethod": {
+    "ui:widget": "radio"
+  },
+  "server": {
+    "ui:placeholder": "http://localhost:8080"
+  },
+  "urls": {
+    "ui:placeholder": "http://localhost:8080",
+    "ui:help": "Add one or more RavenDB server URLs"
+  },
+  "database": {
+    "ui:placeholder": "MyDatabase"
+  },
+  "certificatePath": {
+    "ui:widget": "text",
+    "ui:placeholder": "C:\\path\\to\\certificate.pfx",
+    "ui:help": "Optional: Full path to .pfx certificate file for secure connections"
+  },
+  "certificatePassword": {
+    "ui:widget": "password",
+    "ui:help": "Password for the .pfx certificate file (if required)"
+  },
+  "useOptimisticConcurrency": {
+    "ui:widget": "checkbox"
+  },
+  "connectionTimeout": {
+    "ui:widget": "updown",
+    "ui:help": "Timeout in milliseconds"
+  }
+}

@@ -1,0 +1,30 @@
+**/.git
+**/.svn
+**/.hg
+**/CVS
+**/.DS_Store
+**/*.vsix
+**/*.code-workspace
+.gitignore
+.vscode
+tsconfig.json
+src/**
+esbuild.js
+
+# Exclude dev dependencies only
+node_modules/@types/**
+
+# Exclude test files, docs, and source maps from all dependencies
+**/node_modules/**/test/**
+**/node_modules/**/tests/**
+**/node_modules/**/*.md
+**/node_modules/**/LICENSE
+**/node_modules/**/CHANGELOG*
+**/node_modules/**/.github/**
+**/node_modules/**/docs/**
+**/node_modules/**/examples/**
+**/*.map
+
+# Exclude TypeScript sources but keep definition files
+**/node_modules/**/*.ts
+!**/node_modules/**/*.d.ts

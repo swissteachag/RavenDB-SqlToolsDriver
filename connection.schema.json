@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "definitions": {
+    "urls": {
+      "title": "Server URLs",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["http://localhost:8080"],
+      "minItems": 1,
+      "description": "Array of RavenDB server URLs (e.g., ['http://localhost:8080', 'http://localhost:8081'])"
+    },
+    "server": {
+      "title": "Server URL",
+      "type": "string",
+      "default": "http://localhost:8080",
+      "description": "Primary RavenDB server URL (will be converted to urls array)"
+    },
+    "database": {
+      "title": "Database",
+      "type": "string",
+      "description": "Database name to connect to (required)"
+    },
+    "certificatePath": {
+      "title": "Certificate Path",
+      "type": "string",
+      "description": "Path to client certificate .pfx file (optional, for secure connections)"
+    },
+    "certificatePassword": {
+      "title": "Certificate Password",
+      "type": "string",
+      "description": "Password for the .pfx certificate file (if required)"
+    },
+    "useOptimisticConcurrency": {
+      "title": "Use Optimistic Concurrency",
+      "type": "boolean",
+      "default": false,
+      "description": "Enable optimistic concurrency control"
+    },
+    "connectionTimeout": {
+      "title": "Connection Timeout",
+      "type": "integer",
+      "default": 15000,
+      "description": "Connection timeout in milliseconds"
+    }
+  },
+  "properties": {
+    "connectionMethod": {
+      "title": "Connection Method",
+      "type": "string",
+      "enum": ["Server and Port", "Server URLs Array"],
+      "default": "Server and Port"
+    }
+  },
+  "dependencies": {
+    "connectionMethod": {
+      "oneOf": [
+        {
+          "properties": {
+            "connectionMethod": {
+              "enum": ["Server and Port"]
+            },
+            "server": {
+              "$ref": "#/definitions/server"
+            },
+            "database": {
+              "$ref": "#/definitions/database"
+            },
+            "certificatePath": {
+              "$ref": "#/definitions/certificatePath"
+            },
+            "certificatePassword": {
+              "$ref": "#/definitions/certificatePassword"
+            },
+            "useOptimisticConcurrency": {
+              "$ref": "#/definitions/useOptimisticConcurrency"
+            },
+            "connectionTimeout": {
+              "$ref": "#/definitions/connectionTimeout"
+            }
+          },
+          "required": ["server", "database"]
+        },
+        {
+          "properties": {
+            "connectionMethod": {
+              "enum": ["Server URLs Array"]
+            },
+            "urls": {
+              "$ref": "#/definitions/urls"
+            },
+            "database": {
+              "$ref": "#/definitions/database"
+            },
+            "certificatePath": {
+              "$ref": "#/definitions/certificatePath"
+            },
+            "certificatePassword": {
+              "$ref": "#/definitions/certificatePassword"
+            },
+            "useOptimisticConcurrency": {
+              "$ref": "#/definitions/useOptimisticConcurrency"
+            },
+            "connectionTimeout": {
+              "$ref": "#/definitions/connectionTimeout"
+            }
+          },
+          "required": ["urls", "database"]
+        }
+      ]
+    }
+  },
+  "required": ["connectionMethod"]
+}
